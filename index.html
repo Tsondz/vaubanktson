@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<div class="card">
+<h2>Liên hệ</h2>
+<p>Zalo: 0975288248</p>
+<p><a href="https://www.facebook.com/BanhBaoXamLan.8" target="_blank">Facebook Admin</a></p>
+</div>
+</section>
+
+<section id="account" class="section">
+<div class="card">
+<h2>Đăng ký</h2>
+<input type="text" id="regUser" placeholder="Tên tài khoản">
+<input type="password" id="regPass" placeholder="Mật khẩu">
+<input type="text" id="bank" placeholder="Liên kết tài khoản ngân hàng">
+<button class="btn" onclick="register()">Đăng ký</button>
+
+<br><br>
+<h2>Đăng nhập</h2>
+<input type="text" id="loginUser" placeholder="Tên tài khoản">
+<input type="password" id="loginPass" placeholder="Mật khẩu">
+<button class="btn" onclick="login()">Đăng nhập</button>
+
+<p id="status"></p>
+</div>
+</section>
+
+<script>
+function showPage(page){
+document.querySelectorAll('.section').forEach(sec=>{
+sec.classList.remove('active');
+});
+document.getElementById(page).classList.add('active');
+}
+
+function register(){
+let user=document.getElementById('regUser').value;
+let pass=document.getElementById('regPass').value;
+let bank=document.getElementById('bank').value;
+
+if(!user || !pass){
+alert('Nhập đầy đủ thông tin');
+return;
+}
+
+localStorage.setItem(user, JSON.stringify({
+password:pass,
+bank:bank,
+locked:false
+}));
+
+alert('Đăng ký thành công');
+}
+
+function login(){
+let user=document.getElementById('loginUser').value;
+let pass=document.getElementById('loginPass').value;
+
+let data=localStorage.getItem(user);
+
+if(!data){
+document.getElementById('status').innerText='Sai tài khoản';
+return;
+}
+
+let account=JSON.parse(data);
+
+if(account.locked){
+document.getElementById('status').innerText='Tài khoản bị khóa';
+return;
+}
+
+if(account.password===pass){
+document.getElementById('status').innerText='Đăng nhập thành công';
+}else{
+document.getElementById('status').innerText='Sai mật khẩu';
+}
+}
+</script>
+
+</body>
+</html>
